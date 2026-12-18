@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="学生が制作したインタラクティブな学習教材をまとめたポータルサイトです。">
+<title>みんなの教材ひろば | Learning Materials</title>
+<style>
+:root{--ink:#203648;--muted:#62737d;--bg:#f7f8f4;--paper:#fff;--green:#146b5a;--line:#e3e8e3;--mint:#d9eee5;--radius:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;font-size:15px;line-height:1.7}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1120px,calc(100% - 56px));margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.nav{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:800;letter-spacing:.04em}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--green);color:white}
+.brand-mark svg{width:24px;height:24px}
+.nav-link{font-size:13px;font-weight:700;color:var(--green);padding:8px 0;border-bottom:2px solid transparent}
+.nav-link:hover{border-color:var(--green)}
+main{padding:32px 0 68px}
+.hero{position:relative;overflow:hidden;min-height:300px;background:#e5efe7;border-radius:28px;display:flex;align-items:center;padding:42px 48px;isolation:isolate}
+.hero-content{position:relative;z-index:1;max-width:600px}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.19em;font-weight:800;color:var(--green);margin:0 0 16px;text-transform:uppercase}
+.eyebrow::before{content:"";height:3px;width:23px;border-radius:3px;background:var(--green)}
+h1{font-size:clamp(32px,5vw,51px);letter-spacing:.045em;line-height:1.3;margin:0 0 17px;font-weight:800}
+.hero p.lead{margin:0 0 22px;color:#4b665d;line-height:1.9;font-size:15px}
+.hero-button{display:inline-flex;align-items:center;gap:18px;color:white;background:var(--green);padding:11px 19px;border-radius:10px;font-size:13px;font-weight:bold}
+.hero-button:hover{background:#0b5547}
+.hero-art{position:absolute;right:16px;top:12px;width:40%;height:calc(100% - 24px);pointer-events:none}
+.section-heading{margin-top:44px;display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.section-heading .eyebrow{margin-bottom:5px}
+h2{font-size:27px;line-height:1.4;margin:0;letter-spacing:.03em}
+.section-note{font-size:13px;color:var(--muted);margin:0}
+.toolbar{margin:23px 0 17px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filter{border:1px solid #dce4df;border-radius:999px;padding:7px 15px;background:var(--paper);color:#52665e;font-size:13px;font-weight:700}
+.filter[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.filter:hover:not([aria-pressed=true]){background:var(--mint)}
+.search{display:flex;align-items:center;gap:10px;border:1px solid #dce4df;background:var(--paper);border-radius:10px;padding:9px 12px;width:280px;color:var(--muted)}
+.search input{width:100%;min-width:0;border:0;background:transparent;outline:none;color:var(--ink);font-size:13px}
+.search:focus-within{outline:2px solid var(--green);outline-offset:2px}
+.search svg{flex:none}
+.list-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin-bottom:12px}
+.sample-notice{background:#fff4df;color:#795726;border-radius:8px;padding:9px 12px;margin-bottom:16px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 7px 22px #2036480b}
+.card-art{height:142px;position:relative;overflow:hidden;display:grid;place-items:center}
+.card-art svg{height:110px;width:100%;max-width:220px}
+.card-art.vector{background:#deede6;color:#39836f}
+.card-art.function{background:#f9eac8;color:#987539}
+.card-art.geometry{background:#e6e8f5;color:#6879ae}
+.card-art.default{background:#dceaf1;color:#528299}
+.card-art.trajectory{background:#e6e8f5;color:#6879ae}
+.card-art.response{background:#f9eac8;color:#987539}
+.card-art.frequency{background:#e2edf4;color:#477c9e}
+.card-art.bode{background:#f1e5f1;color:#956b91}
+.card-art.numerical{background:#e5ebf3;color:#557399}
+.card-art.linear{background:#e0eee6;color:#39836f}
+.card-art.ac{background:#f9ead9;color:#9f713b}
+.card-art.transform3d{background:#e8e6f4;color:#6f649b}
+.card-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.num{position:absolute;top:13px;left:14px;font-size:11px;letter-spacing:.12em;color:currentColor;font-weight:800}
+.card-body{padding:19px 21px 21px;display:flex;flex-direction:column;flex:1}
+.tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.tag{font-size:11px;font-weight:700;color:var(--green);background:#e6f2ea;border-radius:6px;padding:3px 8px}
+.tag.example{color:#815d20;background:#fff2da}
+.card h3{font-size:19px;line-height:1.5;margin:0 0 7px;overflow-wrap:anywhere}
+.card h3 a{color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.card h3 a:hover{color:#0b5547;text-decoration-thickness:2px}
+.desc{font-size:13px;color:var(--muted);margin:0 0 13px;overflow-wrap:anywhere}
+.author{font-size:12px;color:var(--muted);margin:0 0 12px;overflow-wrap:anywhere}
+.card-link{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding:11px 13px;border:1px solid #dce7df;border-radius:9px;color:var(--green);font-weight:800;font-size:13px}
+.card-link:hover{background:#e6f2ea}
+.card-link[aria-disabled=true]{color:#7c8582;background:#f6f7f5;cursor:default}
+.empty{grid-column:1/-1;background:white;border:1px dashed #d7dfd9;border-radius:16px;padding:38px 15px;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:21px 0;background:white;color:var(--muted);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+:focus-visible{outline:3px solid #1d8571;outline-offset:4px}
+@media(max-width:850px){.hero{padding:36px}.hero-art{right:-30px;opacity:.55;width:42%}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wrap{width:calc(100% - 30px)}.nav{min-height:63px}.brand{font-size:14px;gap:8px}.brand-mark{width:33px;height:33px}.nav-link{font-size:12px}main{padding:18px 0 45px}.hero{padding:29px 24px;min-height:0}.hero-art{opacity:.18;right:-54px;top:42px;width:65%}.hero p.lead{font-size:13px}.hero-content{max-width:100%}.section-heading{margin-top:31px}.section-note{font-size:12px}h2{font-size:23px}.toolbar{margin-top:17px;gap:10px}.search{width:100%}.cards{grid-template-columns:1fr;gap:15px}.card-art{height:120px}.list-meta{font-size:11px}.filter{padding:6px 12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="みんなの教材ひろば トップ">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-6-3-10-2v14c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2zM12 6v14"/></svg></span>
+      みんなの教材ひろば
+    </a>
+    <a class="nav-link" href="#materials">教材一覧 ↓</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <p class="eyebrow">Learning Materials</p>
+      <h1 id="hero-title">見て、触れて、<br>学びを深めよう。</h1>
+      <p class="lead">学生が制作した学習教材を集めたサイトです。<br>気になる教材を選んで、実際に操作してみましょう。</p>
+      <a class="hero-button" href="#materials">教材を探す <span aria-hidden="true">↓</span></a>
+    </div>
+    <svg class="hero-art" viewBox="0 0 400 300" fill="none" aria-hidden="true">
+      <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#b3ccbd"/></pattern></defs>
+      <rect x="25" y="10" width="360" height="280" fill="url(#dots)" opacity=".6"/>
+      <circle cx="204" cy="150" r="113" fill="#d2e5d8"/>
+      <g transform="rotate(-10 158 148)"><rect x="85" y="47" width="142" height="200" rx="17" fill="#fff" stroke="#b4d0bf" stroke-width="2"/><path d="M108 206H204M110 206V93" stroke="#77a995" stroke-width="2" stroke-linecap="round"/><path d="M111 182c20 0 29-46 48-46s23 21 42-30" stroke="#2c866c" stroke-width="4" stroke-linecap="round"/><circle cx="159" cy="136" r="6" fill="#2c866c"/><path d="M108 69h56" stroke="#a8c9b8" stroke-width="7" stroke-linecap="round"/></g>
+      <g transform="rotate(12 279 168)"><rect x="210" y="90" width="128" height="167" rx="17" fill="#fff7e2" stroke="#e9d69d" stroke-width="2"/><circle cx="274" cy="166" r="39" stroke="#c8a657" stroke-width="2.5"/><path d="M274 127v39l34 20z" fill="#f0ce7d" stroke="#b68f40" stroke-width="2"/><path d="M232 226h48m-48 9h71" stroke="#e0cc9b" stroke-width="5" stroke-linecap="round"/></g>
+      <path d="M320 32v22m-11-11h22M52 224v20m-10-10h20" stroke="#789f8d" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </section>
+  <section id="materials" aria-labelledby="materials-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">Explore</p><h2 id="materials-title">教材一覧</h2></div>
+      <p class="section-note">学びたい科目から教材を選ぼう</p>
+    </div>
+    <div class="toolbar">
+      <div class="filters" id="filters" aria-label="科目別の絞り込み"></div>
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="教材名・キーワードで検索" aria-label="教材名・キーワードで検索"></label>
+    </div>
+    <div class="sample-notice" id="sample-notice" hidden>準備中の教材は、完成次第公開します。</div>
+    <div class="list-meta"><span id="count" aria-live="polite"></span><span>教材は順次追加されます</span></div>
+    <div class="cards" id="cards"></div>
+    <noscript><p>教材一覧の表示にはJavaScriptを有効にしてください。</p></noscript>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>みんなの教材ひろば</span><span>学生制作教材集 · Learning Materials</span></div></footer>
+<script>
+/* ==============================================================
+   ★ 教材を追加するときは、この「教材リスト」だけ編集してください。
+   title: 教材名、category: 科目名、description: 説明
+   url: 教材サイトのURL、またはHTMLの相対パス（例 "./materials/rot/index.html"）
+   author: 任意（掲載許可を得た名前のみ。不要なら空欄）
+   art: vector / trajectory / response / frequency / bode / numerical / linear / ac / transform3d / function / geometry / default から選択
+   image: 任意のサムネイル画像パス（例 "./images/rot.png"）
+
+   url が空欄の教材は「準備中」と表示されます。
+   url に教材サイトのURLまたはファイルへのパスを設定するとリンクが使えます。
+   同じ形式の { ... } をカンマで区切って追加してください。
+   ============================================================== */
+const materials = [
+  {
+    title: "ベクトル場と回転",
+    category: "応用数学",
+    description: "ベクトル場の回転（rot）の意味を、図や動きから直感的に学ぶ。",
+    url: "https://87mizuki566.github.io/vector-rotation/",
+    author: "",
+    art: "vector",
+    image: ""
+  },
+  {
+    title: "時間応答",
+    category: "ハードウェア設計2",
+    description: "一次遅れ系・二次遅れ系の単位ステップ応答を、グラフやパラメータの操作を通して学ぶ。",
+    url: "https://okadarin.github.io/ketcindy/bode_plot_material-v3.html",
+    author: "",
+    art: "response",
+    image: ""
+  },
+  {
+    title: "周波数応答",
+    category: "ハードウェア設計3",
+    description: "正弦波入力に対するシステムの定常応答（振幅や位相の変化）を、グラフやパラメータ操作から直感的に学ぶ。",
+    url: "https://okadarin.github.io/ketcindy/frequency_response_material-v4_3.html",
+    author: "",
+    art: "frequency",
+    image: ""
+  },
+  {
+    title: "ベクトル軌跡",
+    category: "ハードウェア設計3",
+    description: "周波数ωの変化に伴う複素伝達関数G（jω）の動きと、ゲイン・位相差の変化を複素平面上の点や軌跡から直感的に学ぶ。",
+    url: "https://okadarin.github.io/ketcindy/vector_locus_material-v8.html",
+    author: "",
+    art: "trajectory",
+    image: ""
+  },
+  {
+    title: "ボード線図",
+    category: "ハードウェア設計3",
+    description: "周波数に対するゲイン[dB]と位相差[deg]の変化を2つのグラフと要素・倍率操作から直感的に学ぶ。",
+    url: "",
+    author: "",
+    art: "bode",
+    image: ""
+  },
+  {
+    title: "非線形方程式の数値解法",
+    category: "数値解析",
+    description: "はさみうち法、二分法、ニュートン法、割線法の4つの解法について、近似値と誤差をグラフで可視化し、計算精度や収束速度の違いを比較して学ぶ。",
+    url: "",
+    author: "",
+    art: "numerical",
+    image: ""
+  },
+  {
+    title: "線形計画法",
+    category: "システム工学",
+    description: "制約条件をグラフに表し、実行可能領域とその頂点を求め、目的関数の最大値・最小値を調べることで線形計画法を学ぶ。",
+    url: "https://axitug11-byte.github.io/KetCindy_shisutem/",
+    author: "",
+    art: "linear",
+    image: ""
+  },
+  {
+    title: "交流の特徴",
+    category: "電気電子活用概論（専攻科用）",
+    description: "円運動と正弦波の連動を通して交流の仕組みを視覚的に理解し、最大値・最小値・振幅・実効値について学ぶ。",
+    url: "",
+    author: "",
+    art: "ac",
+    image: ""
+  },
+  {
+    title: "同次座標を用いた4×4変換行列による3次元図形の変換",
+    category: "メディア情報処理",
+    description: "家・車・木の3つの物体に、スライダーによる回転・平行移動や、入力した変換行列による拡大・縮小、せん断などを適用する。ワールド座標系、モデリング座標系、投影座標系、ビューポート座標系における座標変換の流れを、3Dビューと数値の変化から学ぶ。",
+    url: "",
+    author: "",
+    art: "transform3d",
+    image: ""
+  }
+];
+// ここから下は表示処理です。通常、編集する必要はありません。
+const art = {
+  transform3d: '<svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g opacity=".5"><path d="M108 75V10m0 65 70 21m-70-21-62 22"/><path d="M104 17l4-7 4 7m58 75 8 4-9 1m-115-5-8 5 9 1"/></g><g opacity=".4" stroke-dasharray="4 3"><path d="m60 33 36-15 35 16-36 15zM60 33v34l35 16 36-15V34M95 49v34"/></g><path d="m102 31 46-9 27 26-46 9z" fill="currentColor" fill-opacity=".09"/><path d="m102 31v35l27 25 46-9V48M129 57v34" fill="currentColor" fill-opacity=".1"/><path d="M65 18Q82 2 111 13m-8-6 8 6-10 4" stroke-width="2.5"/><circle cx="108" cy="75" r="3" fill="currentColor"/></svg>',
+
+  numerical: '<svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 60H195M55 10v90" opacity=".6"/><path d="M32 89Q72 96 108 60T185 15" stroke-width="3"/><path d="M72 60v22m36-22V35m32 25V33" stroke-dasharray="3 4" opacity=".65"/><path d="M72 82L140 33" opacity=".7"/><circle cx="108" cy="60" r="4" fill="currentColor"/><circle cx="72" cy="82" r="3" fill="currentColor"/><circle cx="140" cy="33" r="3" fill="currentColor"/></svg>',
+  linear: '<svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 12v80h155" opacity=".6"/><path d="M38 92V30L98 44 142 70 106 92Z" fill="currentColor" fill-opacity=".15"/><path d="M30 28L155 57M59 15L177 91M87 104L174 49" opacity=".65"/><path d="M72 86L154 35" stroke-dasharray="4 3"/><g fill="currentColor"><circle cx="98" cy="44" r="3"/><circle cx="142" cy="70" r="4"/><circle cx="106" cy="92" r="3"/><circle cx="38" cy="30" r="3"/></g></svg>',
+  ac: '<svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="48" cy="55" r="33" opacity=".7"/><path d="M12 55H210M48 18v74" opacity=".4"/><path d="M48 55L71 31" stroke-width="3"/><circle cx="71" cy="31" r="4" fill="currentColor"/><path d="M71 31H105" stroke-dasharray="3 4"/><path d="M81 55C91 23 105 23 113 55S136 87 145 55 168 23 177 55 200 87 209 55" stroke-width="3"/></svg>',
+
+  frequency: '<svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 55H198M22 12v86" opacity=".5"/><path d="M24 55C38 8 52 8 66 55S94 102 108 55 136 8 150 55 178 102 192 55" stroke-width="2" stroke-dasharray="4 3" opacity=".65"/><path d="M24 76C38 76 52 34 66 34S94 76 108 76 136 34 150 34 178 76 192 76" stroke-width="3"/></svg>',
+  bode: '<svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M29 8v42h165M29 60v42h165" opacity=".6"/><g stroke-width="1" opacity=".25" stroke-dasharray="3 3"><path d="M65 8v42m40-42v42m40-42v42m-80 10v42m40-42v42m40-42v42M29 29h165M29 81h165"/></g><path d="M33 17h57c19 0 26 5 40 12l58 17M33 66c35 0 53 3 72 13s47 16 83 17" stroke-width="3"/></svg>',
+
+  trajectory: '<svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 55h172M110 11v88" opacity=".55"/><ellipse cx="110" cy="55" rx="65" ry="36" transform="rotate(-20 110 55)" stroke-dasharray="4 3"/><path d="M110 55 155 25l-12 1m12-1-5 11" stroke-width="3"/><circle cx="155" cy="25" r="4" fill="currentColor"/><circle cx="110" cy="55" r="3" fill="currentColor"/></svg>',
+  response: '<svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M26 13v78h170" opacity=".65"/><path d="M30 30h160" stroke-dasharray="4 4" opacity=".55"/><path d="M30 90C42 90 44 30 68 23S98 42 123 29s30 3 67 1" stroke-width="3"/><circle cx="68" cy="23" r="3" fill="currentColor"/></svg>',
+
+  vector: '<svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><g opacity=".34" stroke-width="1"><path d="M35 15v80m30-80v80m30-80v80m30-80v80m30-80v80m30-80v80M25 25h170M25 55h170M25 85h170"/></g><path d="M70 22l29-2-9 10m9-10-10-8M151 22l16 24-13-3m13 3 2-13M150 89l-29 2 9-10m-9 10 10 8M67 87 51 63l13 3m-13-3-2 13"/><circle cx="110" cy="55" r="26" stroke-dasharray="4 4"/><path d="M110 29a26 26 0 0 1 26 26m0 0-7-8m7 8 6-8"/><circle cx="110" cy="55" r="4" fill="currentColor"/></svg>',
+  function: '<svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M25 55h170m-85-44v88" opacity=".65"/><g stroke-dasharray="3 4" opacity=".32"><path d="M35 25h150M35 85h150M60 15v80M160 15v80"/></g><path d="M30 85C62 85 70 25 110 25s48 60 80 60" stroke-width="3"/><circle cx="110" cy="25" r="4" fill="currentColor"/><circle cx="70" cy="55" r="3" fill="currentColor"/><circle cx="150" cy="55" r="3" fill="currentColor"/></svg>',
+  geometry: '<svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="112" cy="55" r="44" opacity=".55"/><path d="m112 11-38 66h76z" fill="currentColor" fill-opacity=".08"/><path d="M112 11v66M93 44l8 5m22 0 8-5" stroke-dasharray="4 4"/><path d="M112 69h8v8"/><circle cx="112" cy="11" r="3" fill="currentColor"/><circle cx="74" cy="77" r="3" fill="currentColor"/><circle cx="150" cy="77" r="3" fill="currentColor"/></svg>',
+  default: '<svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M110 30c-22-15-44-15-64-8v59c20-7 42-7 64 8 22-15 44-15 64-8V22c-20-7-42-7-64 8zm0 0v59"/><path d="M58 36c13-3 26-2 39 5m-39 9c13-3 26-2 39 5m26-14c13-7 26-8 39-5m-39 19c13-7 26-8 39-5" opacity=".6"/></svg>'
+};
+const cards = document.getElementById("cards");
+const filters = document.getElementById("filters");
+const search = document.getElementById("search");
+let selected = "すべて";
+function el(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+function renderFilters() {
+  filters.replaceChildren();
+  const categories = ["すべて", ...new Set(materials.map(m => m.category).filter(c => c && c !== "すべて"))];
+  categories.forEach(category => {
+    const button = el("button", "filter", category);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(selected === category));
+    button.addEventListener("click", () => {
+      selected = category;
+      [...filters.children].forEach(b => b.setAttribute("aria-pressed",String(b.textContent === selected)));
+      renderCards();
+    });
+    filters.append(button);
+  });
+}
+function renderCards() {
+  const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const visible = materials.map((m,i) => ({...m,index:i})).filter(m =>
+    (selected === "すべて" || selected === m.category) &&
+    words.every(word => [m.title,m.category,m.description,m.author].join(" ").toLowerCase().includes(word))
+  );
+  cards.replaceChildren();
+  document.getElementById("count").textContent = visible.length + "件の教材" + (visible.length !== materials.length ? " / 全" + materials.length + "件" : "");
+  document.getElementById("sample-notice").hidden = !materials.some(m => !m.url);
+  if (!visible.length) {
+    cards.append(el("div","empty",materials.length ? "該当する教材が見つかりませんでした。" : "教材は準備中です。"));
+    return;
+  }
+  visible.forEach(m => {
+    const card = el("article", "card");
+    const type = Object.hasOwn(art, m.art) ? m.art : "default";
+    const visual = el("div","card-art " + type);
+    visual.innerHTML = art[type]; // 上で定義された固定SVGのみ
+    if (m.image) {
+      const img = el("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.src = m.image;
+      img.addEventListener("error", () => img.remove());
+      visual.append(img);
+    }
+    visual.append(el("span","num",String(m.index+1).padStart(2,"0")));
+    const body=el("div","card-body");
+    const tags=el("div","tags");
+    if(m.category) tags.append(el("span","tag",m.category));
+    if(!m.url) tags.append(el("span","tag example","準備中"));
+    const heading=el("h3");
+    if (m.url) {
+      const titleLink=el("a","",m.title);
+      titleLink.href=m.url;
+      heading.append(titleLink);
+    } else {
+      heading.textContent=m.title;
+    }
+    body.append(tags,heading,el("p","desc",m.description));
+    if(m.author) body.append(el("p","author","制作："+m.author));
+    const link = el(m.url ? "a" : "span","card-link");
+    if (m.url) {
+      link.href = m.url;
+      link.setAttribute("aria-label",m.title+"を開く");
+      link.append(el("span","","教材を開く"),el("span","","↗"));
+    } else {
+      link.setAttribute("aria-disabled","true");
+      link.append(el("span","","準備中"),el("span","","—"));
+    }
+    body.append(link);
+    card.append(visual,body);
+    cards.append(card);
+  });
+}
+search.addEventListener("input",renderCards);
+renderFilters();
+renderCards();
+</script>
+</body>
+</html>
